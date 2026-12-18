@@ -78,9 +78,9 @@ main{display:flex;flex-direction:column;gap:2.4vh;padding:1.8vh 3vw 1vh;min-heig
 .gal{flex:1;min-height:0;display:flex;gap:2vw;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1.6vh;scrollbar-width:none;cursor:grab}
 .gal::-webkit-scrollbar{display:none}
 .gal img{height:100%;flex:none;scroll-snap-align:start;border-radius:1vw;box-shadow:0 1.1vh 0 rgba(0,0,0,.22);pointer-events:none}
-.photo{flex:1;min-height:0;display:flex;justify-content:center;padding-bottom:1.6vh}
-.pw{position:relative;height:100%;display:inline-block}
-.pw img{height:100%;display:block;max-width:none;}
+.photo{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start;padding-bottom:1.6vh;container-type:size}
+.pw{position:relative;flex:none;aspect-ratio:var(--ar);width:min(calc(100cqw - 2vw),calc((100cqh - 2vw) * var(--ar)));border:1vw solid var(--card);border-radius:1.4vw;box-shadow:0 1.1vh 0 rgba(0,0,0,.22);background:var(--card)}
+.photo .pw img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:.6vw;box-shadow:none;object-fit:fill;display:block}
 .tag{position:absolute;width:15%;aspect-ratio:1;translate:-50% -50%;border:0;background:transparent;border-radius:50%;padding:0}
 .tag span{position:absolute;top:88%;left:50%;translate:-50% 0;white-space:nowrap;background:var(--sun);color:var(--dark);font:2.6vw "Secular One";padding:.2vw 1.4vw;border-radius:99px;box-shadow:0 .6vh 0 rgba(0,0,0,.25);display:none}
 .tag.on span{display:block;animation:pop .45s}
@@ -202,7 +202,7 @@ const S=[
 {t:'pick',q:'בת כמה סבתא היום?',o:num(['5','70','20']),c:1,rev:{img:'hair_blonde',cap:'סבתא בת 70!'}},
 {t:'pick',q:'איזה שיער היה לסבתא בחתונה?',o:txt(['בלונדיני וחלק','שחור ומתולתל','ג׳ינג׳י מקורזל']),c:1,rev:{img:'wedding_grandma',cap:'סבתא בחתונה, 1979'}},
 {t:'pick',q:'מי גבוה יותר, סבא או סבתא?',o:txt(['סבתא','סבא','שניהם בגובה של ג׳ירפה']),c:1,rev:{img:'wedding',cap:'סבא גבוה יותר!'}},
-{t:'photo',q:'מי זה בתמונה? לוחצים על כל אחד ומגלים מי זה!',img:'family_garden',tags:[[35,13,'סבא אביק'],[73,23,'סבתא ניקול'],[25,48,'אורן'],[56,61,'אהוד'],[76,54,'רונה']]},
+{t:'photo',q:'מי זה בתמונה? לוחצים על כל אחד ומגלים מי זה!',img:'family_garden',ar:'825/1100',tags:[[35,13,'סבא אביק'],[73,23,'סבתא ניקול'],[25,48,'אורן'],[56,61,'אהוד'],[76,54,'רונה']]},
 {t:'pick',q:'מה סבתא הכי אוהבת לאכול בבוקר?',o:[{img:'food_egg',lbl:'ביצת עין'},{img:'food_cottage',lbl:'קוטג׳ תנובה'},{img:'food_shakshuka',lbl:'שקשוקה'}],c:1},
 {t:'pick',q:'ומה סבתא הכי אוהבת לאכול בצהריים?',o:[{img:'food_burger',lbl:'המבורגר'},{img:'food_chicken',lbl:'עוף בתנור'},{img:'food_cottage',lbl:'קוטג׳!'}],c:2},
 {t:'pick',q:'איפה סבתא עבדה לפני שאבא ואמא נולדו?',o:[{img:'job_zoo',lbl:'בגן חיות'},{img:'job_teacher',lbl:'מורה לאנגלית'},{img:'job_space',lbl:'בחלל'}],c:1},
@@ -268,7 +268,7 @@ function render(){
   let h='';stopDance();
   if(s.t==='start')h=`<div class="start"><div><h1>השעשועון של סבתא ניקול<span>חוגגים 70!</span></h1><p>עונים ביחד, לוחצים על התמונה הנכונה, ואוספים נקודות לקבוצה.</p><button class="go" id="go">מתחילים!</button><div class="load" id="load"></div></div><div class="host"><img src="img/host.png" alt="סבתא ניקול מנחה ועושה ג׳גלינג"><i class="ball" style="--c:#ffd23f"></i><i class="ball" style="--c:#5ee0c8;animation-delay:-.6s,-.6s"></i><i class="ball" style="--c:#ff4b4b;animation-delay:-1.2s,-1.2s"></i></div></div>`;
   else if(s.t==='title')h=`<div class="ttl"><h1>${s.h}</h1><p>${s.p}</p></div>`;
-  else if(s.t==='photo')h=`<h1 class="q">${s.q}</h1><div class="photo"><div class="pw"><img src="${I(s.img)}" alt="">${(s.tags||[]).map(([x,y,n],k)=>`<button class="tag${a.t?.includes(k)?' on':''}" data-t="${k}" style="left:${x}%;top:${y}%" aria-label="מי זה?"><span>${n}</span></button>`).join('')}</div></div>`;
+  else if(s.t==='photo')h=`<h1 class="q">${s.q}</h1><div class="photo"><div class="pw" style="--ar:${s.ar||'3/4'}"><img src="${I(s.img)}" alt="">${(s.tags||[]).map(([x,y,n],k)=>`<button class="tag${a.t?.includes(k)?' on':''}" data-t="${k}" style="left:${x}%;top:${y}%" aria-label="מי זה?"><span>${n}</span></button>`).join('')}</div></div>`;
   else if(s.t==='hair'){const c=a.c;h=`<h1 class="q">${s.q}</h1><div class="hair${a.ok?' solved':''}"><div class="frame">${c?`<img id="himg" src="${I('hair_'+c)}" alt="סבתא עם עוגת 70">`:`<div class="mystery">?</div>`}</div><div class="sw">${[['green','ירוק','#2fb34a'],['purple','סגול','#8a3fd1'],['blonde','בלונדיני','#f2d98a']].map(([k,n,col])=>`<button data-h="${k}" class="${!a.ok&&a.no?.includes(k)?'no':''} ${a.ok&&k==='blonde'?'yes':''} ${c===k?'cur':''}"><i style="background:${col}"></i>${n}</button>`).join('')}</div></div>`}
   else if(s.t==='pick'){const many=s.o.length+(s.baby?1:0);h=`<h1 class="q">${s.q}</h1><div class="opts n${Math.min(many,5)}${s.hide?' hide':''}${s.fit?' fit':''}${a.ok?' solved':''}">${s.baby?`<div class="opt lead"><img src="${I('s_'+s.baby)}" alt="תינוק"><span class="lbl">${a.ok?s.bn:'?'}</span></div><span class="vs">=</span>`:''}${s.o.map((o,k)=>optHTML(s,o,k,a)).join('')}</div>`}
   else if(s.t==='gallery')h=`<h1 class="q">${s.q}</h1><div class="gal" id="gal">${s.imgs.map(k=>`<img src="${I(k)}" alt="" draggable="false">`).join('')}</div>`;
