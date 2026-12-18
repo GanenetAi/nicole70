@@ -20,9 +20,9 @@ h1,h2,.disp{font-family:"Secular One",Rubik,sans-serif;font-weight:400;margin:0;
 .flags i{flex:1;clip-path:polygon(0 0,100% 0,50% 100%);margin:0 .15vw}
 header{display:flex;align-items:center;justify-content:space-between;gap:2vw;padding:.6vh 2.2vw 0}
 .prog{font-size:clamp(13px,1.1vw,22px);opacity:.85}
-.teams{display:flex;gap:1.2vw}
+.teams{display:flex;gap:.8vw}
 .team{display:flex;align-items:center;gap:.6vw;background:var(--bg2);border-radius:99px;padding:.35vw .5vw .35vw 1.1vw}
-.team input{background:none;border:0;color:var(--ink);font:inherit;width:9em;font-size:clamp(14px,1.15vw,24px)}
+.team input{background:none;border:0;color:var(--ink);font:inherit;width:7.2em;font-size:clamp(13px,1.1vw,24px)}
 .team b{font:2.2vw "Secular One";color:var(--sun);min-width:1.6em;text-align:center}
 .team b.pop{animation:pop .5s}
 .team button{border:0;border-radius:50%;width:2.4vw;height:2.4vw;min-width:34px;min-height:34px;background:var(--sun);color:var(--dark);font-size:1.5vw;line-height:1}
@@ -229,7 +229,7 @@ S.forEach(s=>{s.imgs?.forEach(k=>ALL.add(k));s.o?.forEach(o=>{o.img&&ALL.add(o.i
 GRAND.forEach(([k])=>ALL.add('b_'+k));BABY.forEach(([k])=>{ALL.add('b_'+k);ALL.add('s_'+k)});
 const ORDER=[3,8,0,10,5,1,11,6,2,9,4,7,12];
 
-const st={i:0,a:{},sc:[0,0],nm:['קבוצת אסיף','קבוצת קונפורטי']};
+const st={i:0,a:{},sc:[0,0,0],nm:['קבוצת אסיף','קבוצת קונפורטי','קבוצת בינדר']};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const stage=$('stage'),ov=$('ov');
@@ -403,7 +403,7 @@ stage.addEventListener('click',e=>{
   const tg=e.target.closest('[data-t]');if(tg){const a=st.a[st.i],k=+tg.dataset.t;a.t=a.t||[];const j=a.t.indexOf(k);if(j<0){a.t.push(k);tick(a.t.length)}else a.t.splice(j,1);tg.classList.toggle('on');return}
   if(e.target.id==='go'){A();go(1);return}
   if(e.target.id==='song'){bday();confetti(220)}
-  if(e.target.id==='again'){st.i=0;st.a={};st.sc=[0,0];teams();render()}
+  if(e.target.id==='again'){st.i=0;st.a={};st.sc=st.nm.map(()=>0);teams();render()}
 });
 $('teams').addEventListener('click',e=>{const p=e.target.closest('[data-p]'),m=e.target.closest('[data-m]');if(p)point(+p.dataset.p,1);if(m)point(+m.dataset.m,-1)});
 $('teams').addEventListener('input',e=>{const k=+e.target.id.slice(2);st.nm[k]=e.target.value;save()});
@@ -426,7 +426,7 @@ addEventListener('keydown',e=>{
 for(const n of ALL){const im=new Image();im.onload=im.onerror=()=>{loaded++;showLoad()};im.src=I(n)}
 function save(){}
 const NMDEF=st.nm.join('|');
-const GAMEV=3;
+const GAMEV=4;
 function start(d){if(d&&d.v===GAMEV&&typeof d.i==='number'&&d.i<S.length){if(d.nmDef!==NMDEF){d={...d};delete d.nm}delete d.nmDef;Object.assign(st,d)}teams();render()}
 const hot=window.claude?.hot;
 hot?.snapshot(()=>({i:st.i,a:st.a,sc:st.sc,nm:st.nm,nmDef:NMDEF,v:GAMEV}));
